@@ -121,7 +121,10 @@
 <button onclick="sendResponse('Maybe 😊')">
     Maybe 😊
 </button>
-
+        
+<button onclick="sendResponse('Maybe 😊')">
+    No 😊
+</button>
         <button class="outline" onclick="restart()">
             ↻ Experience Again
         </button>
@@ -332,6 +335,18 @@ function createHeart() {
 
 setInterval(createHeart,700);
 
+
+
+
+
+
+
+
+
+
+
+    
+
     
 async function sendResponse(answer) {
     function sendData(answer) {
@@ -341,7 +356,7 @@ async function sendResponse(answer) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            answer: answer,
+            answer: answer.textContent,    
         })
     });
 }
