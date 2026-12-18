@@ -255,7 +255,7 @@ const FORMSPREE_URL = "https://formspree.io/f/xpprjjoy";
 async function sendResponse(choice) {
 
     const answer = document.getElementById("answer");
-    const buttons = document.querySelectorAll("#yesBtn, #maybeBtn");
+    const buttons = document.querySelectorAll("#yesBtn, #maybeBtn, #noBtn");
 
     buttons.forEach(b => b.disabled = true);
 
