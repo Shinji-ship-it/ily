@@ -114,9 +114,9 @@
         </p>
 
         
-<button onclick="respond('yes')">Yes ❤️</button>
-<button onclick="respond('think')">Maybe 😊</button>
-
+<button id="yesBtn" onclick="sendResponse('Yes ❤️')">Yes ❤️</button>
+<button id="maybeBtn" onclick="sendResponse('Maybe 😊')">Maybe 😊</button>
+<button id="noBtn" onclick="sendResponse('No 😊')">Maybe 😊</button>        
 <p id="answer"></p>
 
         <button class="outline" onclick="restart()">
@@ -248,23 +248,51 @@ function bloomFlower() {
 
 // FINAL RESPONSE
 
-function respond(choice) {
+// FINAL RESPONSE -> SENDS TO EMAIL VIA FORMSPREE
+
+const FORMSPREE_URL = "https://formspree.io/f/xpprjjoy";
+
+async function sendResponse(choice) {
 
     const answer = document.getElementById("answer");
+    const buttons = document.querySelectorAll("#yesBtn, #maybeBtn");
+
+    buttons.forEach(b => b.disabled = true);
 
     answer.style.display = "block";
+    answer.textContent = "Sending your answer... 💌";
 
-    const responses = {
+    try {
 
-        yes:
-        "That would make me really happy! Thank you for giving me a chance. 💗",
+        const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                answer: choice,
+                message: "She answered your invitation: " + choice,
+                time: new Date().toLocaleString()
+            })
+        });
 
-        think:
-        "Of course! Take your time. 🌸",
+        if (res.ok) {
+            answer.textContent = choice.startsWith("Yes")
+                ? "That would make me really happy! Thank you for giving me a chance. 💗"
+                : "Of course! Take your time. 🌸";
+        } else {
+            throw new Error("Request failed");
+        }
 
-    };
+    } catch (err) {
 
-    answer.textContent = responses[choice];
+        answer.textContent =
+            "Oops, something went wrong sending that. Please try again. 💔";
+
+        buttons.forEach(b => b.disabled = false);
+
+    }
 
 }
 
@@ -274,7 +302,7 @@ function respond(choice) {
 function restart() {
     clearInterval(typingTimer);
     opened = false;
-
+    document.querySelectorAll("#yesBtn, #maybeBtn, #noBtn").forEach(b => b.disabled = false)
     document.getElementById("envelope").classList.remove("open");
     document.getElementById("letter").style.display = "none";
     document.getElementById("typedMessage").textContent = "";
