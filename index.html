@@ -121,7 +121,7 @@
 <button onclick="sendResponse('Maybe 😊')">
     Maybe 😊
 </button>
-    
+
         <button class="outline" onclick="restart()">
             ↻ Experience Again
         </button>
@@ -140,9 +140,10 @@
 // PERSONAL LETTER
 
 const message = `Hi i know what happen earlier is so messed up and i want to say
-sorry. I hope you can still forgive me babe and give me a chance na makabawi sayo. Can you still give me a chance to make bawi? why im doing this? that's because i
+sorry. I hope you can still forgive me babe and give me a chance na makabawi sayo.
+Can you still give me a chance to make bawi? why im doing this? that's because i
 really like you you've become on of the special person na dumating sakin, ayoko din
-na may away tayo or tampuhan satin im so sorry ule. ♡`;
+na may away tayo. ♡`;
 
 
 // PAGE NAVIGATION
@@ -330,22 +331,7 @@ function createHeart() {
 
 }
 
-setInterval(createHeart,700);
-
-
-
-
-
-
-
-
-
-
-
-    
-
-    
-async function sendResponse(answer) {
+    async function sendResponse(answer) {
     function sendData(answer) {
     fetch("https://formspree.io/f/xpprjjoy", { // replace with YOUR link
         method: "POST",
@@ -353,7 +339,7 @@ async function sendResponse(answer) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            answer: answer,    
+            answer: answer.textContent,    
         })
     });
 }
@@ -368,6 +354,11 @@ async function sendResponse(answer) {
     }
 }
 
+
+setInterval(createHeart,700);
+
 </script>
 </body>
 </html>
+
+
