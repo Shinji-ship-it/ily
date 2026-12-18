@@ -334,20 +334,17 @@ setInterval(createHeart,700);
 
     
 async function sendResponse(answer) {
-    const formEndpoint = "https://formspree.io/f/YOUR_FORM_ID";
-
-    try {
-        const response = await fetch(formEndpoint, {
-            method: "POST",
-            headers: {
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                response: answer,
-                message: "A response was submitted through the website!"
-            })
-        });
+    function sendData(answer) {
+    fetch("https://formspree.io/f/xpprjjoy", { // replace with YOUR link
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            answer: answer,
+        })
+    });
+}
 
         if (response.ok) {
             alert("Thank you for your response! ❤️");
