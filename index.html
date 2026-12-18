@@ -331,30 +331,7 @@ function createHeart() {
 
 }
 
-    async function sendResponse(answer) {
-    function sendData(answer) {
-    fetch("https://formspree.io/f/xpprjjoy", { // replace with YOUR link
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            answer: answer.textContent,    
-        })
-    });
-}
-
-        if (response.ok) {
-            alert("Thank you for your response! ❤️");
-        } else {
-            alert("Something went wrong. Please try again.");
-        }
-    } catch (error) {
-        alert("Unable to send your response. Please check your connection.");
-    }
-}
-
-
+    
 setInterval(createHeart,700);
 
 </script>
