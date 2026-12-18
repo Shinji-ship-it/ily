@@ -114,13 +114,10 @@
         </p>
 
         
-<button onclick="sendResponse('Yes ❤️')">
-    Yes ❤️
-</button>
+<button onclick="respond('yes')">Yes ❤️</button>
+<button onclick="respond('think')">Maybe 😊</button>
 
-<button onclick="sendResponse('Maybe 😊')">
-    Maybe 😊
-</button>
+<p id="answer"></p>
 
         <button class="outline" onclick="restart()">
             ↻ Experience Again
@@ -275,37 +272,27 @@ function respond(choice) {
 // RESTART
 
 function restart() {
-
     clearInterval(typingTimer);
-
     opened = false;
 
     document.getElementById("envelope").classList.remove("open");
-
     document.getElementById("letter").style.display = "none";
-
     document.getElementById("typedMessage").textContent = "";
-
     document.getElementById("continueButton").style.display = "none";
-
     document.getElementById("envelopeText").textContent =
         "Tap the envelope to open it!";
 
-    document.getElementById("secretBox").style.display = "none";
-
     document.getElementById("flower").textContent = "🌱";
-
     document.getElementById("flower").classList.remove("bloom");
-
     document.getElementById("flowerText").textContent =
         "Tap the little flower.";
 
-    document.getElementById("answer").style.display = "none";
+    const answer = document.getElementById("answer");
+    answer.style.display = "none";
+    answer.textContent = "";
 
     goTo("welcome");
-
 }
-
 
 // FLOATING HEART ANIMATION
 
